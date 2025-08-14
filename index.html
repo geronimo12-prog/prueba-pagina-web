@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CS2 - Gero</title>
+<link rel="icon" href="https://i.imgur.com/NyPjC3Y.png" type="image/png">
+<style>
+/* ==== Fondo violeta degradado ==== */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #7b5cff, #b38eff);
+    color: #f0f0f0;
+    overflow-x: hidden;
+    transition: background 0.3s, color 0.3s;
+}
+body.dark-mode {
+    background: linear-gradient(135deg, #2c1a52, #4b357a);
+    color: #fff;
+}
+
+/* ==== Animaciones fade-in y deslizamiento ==== */
+.section {
+    opacity: 0;
+    transform: translateX(-50px);
+    transition: all 0.8s ease-out;
+}
+.section.visible {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* ==== Tipografía ==== */
+h1, h2, h3 {
+    text-align: center;
+    text-shadow: 2px 2px 10px rgba(0,0,0,0.7);
+}
+
+/* ==== Contenedor principal ==== */
+main {
+    padding: 20px;
+    max-width: 900px;
+    margin: auto;
+    z-index: 1;
+    position: relative;
+}
+
+/* ==== Imagen central ==== */
+img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 15px;
+    display: block;
+    margin: 20px auto;
+    box-shadow: 0 0 30px rgba(255, 152, 0, 0.7);
+    transition: transform 0.4s, box-shadow 0.4s;
+}
+img:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 50px #ff9800;
+}
+
+/* ==== Links y botones ==== */
+a, #downloadCmd {
+    color: #ffb74d;
+    text-decoration: none;
+    transition: all 0.3s;
+    position: relative;
+}
+a:hover, #downloadCmd:hover {
+    text-shadow: 0 0 15px #ffb74d;
+    color: #ffff00;
+}
+
+/* Botón de descarga */
+#downloadCmd {
+    display: block;
+    padding: 12px;
+    margin-top: 10px;
+    background-color: #ff9800;
+    color: white;
+    border-radius: 12px;
+    font-weight: bold;
+    text-align: center;
+    box-shadow: 0 0 10px #ff9800;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+#downloadCmd:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 25px #ff9800;
+}
+
+/* ==== Botón modo claro/oscuro ==== */
+#darkModeBtn {
+    position: fixed;
+    top: 10px;
+    right: 10px;
+    width: 90px;
+    height: 40px;
+    background-color: #ff9800;
+    border-radius: 25px;
+    border: 2px solid #e68900;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px;
+    z-index: 1000;
+    transition: all 0.3s;
+}
+#darkModeBtn span {
+    width: 30px;
+    height: 30px;
+    background-color: white;
+    border-radius: 50%;
+    transition: all 0.3s;
+}
+#darkModeBtn.active {
+    justify-content: flex-end;
+    background-color: #333;
+}
+
+/* ==== Apartado superior izquierdo ==== */
+#extraOptions {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 220px;
+    padding: 10px;
+    border: 2px solid #ff9800;
+    border-radius: 12px;
+    background-color: rgba(255, 152, 0, 0.9);
+    z-index: 999;
+    box-shadow: 2px 2px 15px rgba(0,0,0,0.5);
+}
+#extraOptions[open] {
+    background-color: rgba(255, 152, 0, 1);
+}
+#extraOptions summary {
+    font-weight: bold;
+    cursor: pointer;
+    color: white;
+}
+#extraOptions a {
+    display: block;
+    margin-top: 5px;
+    padding: 6px;
+    background-color: #f57c00;
+    color: white;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+#extraOptions a:hover {
+    background-color: #e65100;
+    text-shadow: 0 0 12px #fff;
+}
+
+/* ==== Tooltips ==== */
+a[title] {
+    position: relative;
+}
+a[title]:hover::after {
+    content: attr(title);
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 120%;
+    background: rgba(0,0,0,0.8);
+    color: #fff;
+    padding: 5px 10px;
+    border-radius: 5px;
+    white-space: nowrap;
+    z-index: 1000;
+}
+
+/* ==== Secciones ==== */
+.section {
+    background-color: rgba(0,0,0,0.3);
+    padding: 20px;
+    border-radius: 15px;
+    margin: 25px 0;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+    transition: transform 0.6s, box-shadow 0.6s;
+}
+.section:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 0 40px #ff9800;
+}
+
+/* ==== Lista ==== */
+ul, ol {
+    padding-left: 20px;
+}
+details summary {
+    cursor: pointer;
+    font-weight: bold;
+}
+details p {
+    padding-left: 10px;
+}
+</style>
+</head>
+<body>
+
+<script>
+window.addEventListener('load', () => {
+    alert("¡Bienvenido a la versión ULTRA CS2 de Gero!");
+});
+</script>
+
+<!-- Botón modo claro/oscuro -->
+<div id="darkModeBtn" onclick="toggleMode()">
+    <span></span>
+</div>
+
+<!-- Apartado superior izquierdo -->
+<details id="extraOptions">
+    <summary>Enlaces Útiles</summary>
+    <a href="https://store.steampowered.com/app/2050650/Counter_Strike_2/" target="_blank" title="Ir a Steam y CS2">Ir a Steam / CS2</a>
+    <a href="https://www.hltv.org/stats" target="_blank" title="Ver estadísticas del juego">Stats CS2</a>
+    <a href="https://www.counter-strike.net/" target="_blank" title="Noticias oficiales">Noticias CS2</a>
+    <a href="https://www.k-drop.com/" target="_blank" title="K-Drop Oficial">K-Drop Oficial</a>
+    <a href="https://www.hltv.org/news" target="_blank" title="Tips CS2">CS2 Tips</a>
+</details>
+
+<main>
+    <h1>CS2</h1>
+    <h2>¡Prepárate para CS2!</h2>
+    <hr>
+
+    <!-- Comandos -->
+    <div class="section">
+        <h3>Comandos recomendados</h3>
+        <p>
+            +fps_max 0 +cl_showfps 1 +rate 786432 +cl_cmdrate 128 +cl_updaterate 128 +cl_interp 0 +r_drawtracers_firstperson 0 +mat_queue_mode 2 +cl_forcepreload 1 +engine_low_latency_sleep_after_client_tick 1 +r_dynamic 0 +snd_mixahead 0.05
+        </p>
+        <a id="downloadCmd" href="#" onclick="downloadCommands()" title="Descargar comandos en TXT">Descargar comandos</a>
+    </div>
+
+    <!-- Video link -->
+    <div class="section">
+        <a target="_blank" href="https://www.youtube.com/results?search_query=baldu+cs2" title="Ver video de Baldu">Ir a YouTube</a>
+    </div>
+
+    <!-- Pasos para iniciar -->
+    <div class="section">
+        <h3>Pasos para iniciar CS2</h3>
+        <ol>
+            <li>Abrir Steam</li>
+            <li>Ir a propiedades de CS2</li>
+            <li>Pegar los comandos en parámetros de lanzamiento</li>
+        </ol>
+    </div>
+
+    <!-- Tips / curiosidades -->
+    <div class="section">
+        <h3>Top Jugadas y Curiosidades</h3>
+        <ul>
+            <li>Practica siempre el control de retroceso.</li>
+            <li>Memoriza posiciones clave en los mapas.</li>
+            <li>Tips secretos: usa las esquinas para ventaja táctica.</li>
+            <li>Curiosidad: CS2 tiene efectos visuales de última generación.</li>
+        </ul>
+    </div>
+
+    <!-- NUEVOS APARTADOS -->
+
+    <!-- Top Jugadas / Clips -->
+    <div class="section">
+        <h3>🎮 Top Jugadas CS2</h3>
+        <ul>
+            <li><a href="https://www.youtube.com/results?search_query=baldu+cs2+clip1" target="_blank">Kill streak épico de Baldu</a></li>
+            <li><a href="https://www.youtube.com/results?search_query=baldu+cs2+clip2" target="_blank">Trucos en Inferno</a></li>
+            <li><a href="https://www.youtube.com/results?search_query=baldu+cs2+clip3" target="_blank">Jugadas rápidas y precisas</a></li>
+        </ul>
+    </div>
+
+    <!-- Tips y Trucos -->
+    <div class="section">
+        <h3>📝 Tips y Trucos</h3>
+        <details>
+            <summary>Control de retroceso</summary>
+            <p>Aprende a disparar sin perder precisión moviendo tu mouse suavemente y controlando los ráfagas.</p>
+        </details>
+        <details>
+            <summary>Uso de granadas</summary>
+            <p>Conoce los mejores lugares para lanzar flashes, smokes y molotovs en cada mapa.</p>
+        </details>
+        <details>
+            <summary>Posicionamiento</summary>
+            <p>Memoriza esquinas y rutas seguras para sorprender a tus enemigos y evitar emboscadas.</p>
+        </details>
+    </div>
+
+    <!-- Curiosidades / Easter Eggs -->
+    <div class="section">
+        <h3>🕵️‍♂️ Curiosidades CS2</h3>
+        <ul>
+            <li>CS2 tiene efectos visuales de última generación que simulan realismo extremo.</li>
+            <li>Existen secretos en mapas clásicos que pocos jugadores conocen.</li>
+            <li>Algunos sonidos del juego son referencias a versiones anteriores de CS.</li>
+            <li>El equipo de desarrollo incluyó easter eggs divertidos en escenarios y armas.</li>
+        </ul>
+    </div>
+
+    <!-- Predicciones / Tips Extra -->
+    <div class="section">
+        <h3>🔮 Predicciones y Tips Extra</h3>
+        <ul>
+            <li>Mapa favorito de torneos: Inferno</li>
+            <li>Arma más usada en partidas competitivas: AK-47</li>
+            <li>Se recomienda practicar puntería 15 min diarios</li>
+            <li>Easter egg: algunos granadas lanzadas al suelo hacen sonido secreto</li>
+        </ul>
+    </div>
+
+</main>
+
+<script>
+// Modo oscuro / claro
+function toggleMode() {
+    const btn = document.getElementById('darkModeBtn');
+    document.body.classList.toggle('dark-mode');
+    btn.classList.toggle('active');
+}
+
+// Descarga comandos
+function downloadCommands() {
+    const commands = `+fps_max 0
++cl_showfps 1
++rate 786432
++cl_cmdrate 128
++cl_updaterate 128
++cl_interp 0
++r_drawtracers_firstperson 0
++mat_queue_mode 2
++cl_forcepreload 1
++engine_low_latency_sleep_after_client_tick 1
++r_dynamic 0
++snd_mixahead 0.05`;
+
+    const blob = new Blob([commands], { type: 'text/plain' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = 'CS2_Comandos.txt';
+    link.click();
+}
+
+// Fade-in y deslizamiento
+function revealSections() {
+    const sections = document.querySelectorAll('.section');
+    sections.forEach(sec => {
+        const top = sec.getBoundingClientRect().top;
+        const height = window.innerHeight;
+        if(top < height - 50) {
+            sec.classList.add('visible');
+        }
+    });
+}
+window.addEventListener('scroll', revealSections);
+window.addEventListener('load', revealSections);
+</script>
+
+</body>
+</html>
